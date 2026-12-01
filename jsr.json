@@ -1,0 +1,8 @@
+{
+	"name": "@rabbit-company/ed25519",
+	"version": "1.0.0",
+	"exports": "./src/ed25519.ts",
+	"publish": {
+		"include": ["LICENSE", "README.md", "src/ed25519.ts", "src/ed25519_wasm.js", "src/ed25519_wasm.d.ts", "src/ed25519_wasm_base64.ts"]
+	}
+}

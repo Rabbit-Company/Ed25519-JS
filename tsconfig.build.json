@@ -1,0 +1,7 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"types": []
+	},
+	"include": ["src/ed25519.ts", "src/ed25519_wasm.d.ts"]
+}

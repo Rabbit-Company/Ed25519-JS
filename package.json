@@ -1,0 +1,55 @@
+{
+	"name": "@rabbit-company/ed25519",
+	"version": "1.0.0",
+	"main": "./module/ed25519.js",
+	"types": "./module/ed25519.d.ts",
+	"exports": {
+		".": {
+			"types": "./module/ed25519.d.ts",
+			"default": "./module/ed25519.js"
+		}
+	},
+	"description": "Ed25519 signatures for JavaScript, compiled to WebAssembly from RustCrypto",
+	"type": "module",
+	"sideEffects": false,
+	"homepage": "https://github.com/Rabbit-Company/Ed25519-JS",
+	"funding": "https://rabbit-company.com/donation",
+	"author": "Rabbit Company <info@rabbit-company.com>",
+	"license": "MIT",
+	"private": false,
+	"scripts": {
+		"build-rust": "cargo test && wasm-pack build --target web --out-name ed25519_wasm --scope rabbit-company && bun embed-wasm.ts",
+		"build": "bun run build.ts",
+		"test": "bun test",
+		"typecheck": "tsc --noEmit"
+	},
+	"files": [
+		"module/ed25519.js",
+		"module/ed25519.d.ts"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Rabbit-Company/Ed25519-JS.git"
+	},
+	"contributors": [
+		"Rabbit Company <info@rabbit-company.com> (https://github.com/Rabbit-Company)"
+	],
+	"bugs": {
+		"url": "https://github.com/Rabbit-Company/Ed25519-JS/issues",
+		"email": "info@rabbit-company.com"
+	},
+	"keywords": [
+		"ed25519",
+		"eddsa",
+		"signature",
+		"signing",
+		"wasm",
+		"security"
+	],
+	"devDependencies": {
+		"@rabbit-company/logger": "^5.6.1",
+		"@types/bun": "^1.4.5",
+		"bun-plugin-dts": "^0.4.0",
+		"wasm-pack": "^0.15.1"
+	}
+}
